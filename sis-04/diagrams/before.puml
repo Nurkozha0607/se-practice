@@ -1,0 +1,21 @@
+@startuml
+title Before Refactoring
+
+package "React Application" {
+  component "App.tsx" as App {
+    component "Room Catalog" as Rooms
+    component "Booking Rules" as Booking
+    component "UI and State" as UI
+  }
+
+  component "index.css" as CSS
+  component "main.tsx" as Main
+}
+
+Main --> App
+UI --> Rooms
+UI --> Booking
+Booking --> Rooms
+App ..> CSS
+
+@enduml

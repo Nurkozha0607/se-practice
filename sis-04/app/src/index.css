@@ -1,0 +1,222 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #172b4d;
+  background: #f1f5f9;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+header {
+  background: #142e55;
+  color: white;
+  padding: 32px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #93c5fd;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+.panel {
+  background: white;
+  padding: 24px;
+  border: 1px solid #dbe3ed;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+input {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+input[type="number"] {
+  width: 140px;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #2563eb;
+}
+
+.checkbox {
+  flex-direction: row;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.equipment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+button {
+  background: #173b70;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: white;
+  color: #172b4d;
+  border: 2px solid #dbe3ed;
+  padding: 20px;
+  text-align: left;
+}
+
+.room-card.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.room-card strong {
+  font-size: 18px;
+}
+
+.room-card span {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.blocked {
+  color: #b91c1c;
+}
+
+.active {
+  color: #047857;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.result {
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+.available {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.unavailable {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  padding: 16px;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 16px;
+  }
+
+  header, .panel {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .room-grid,
+  .time-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  button {
+    width: 100%;
+  }
+}

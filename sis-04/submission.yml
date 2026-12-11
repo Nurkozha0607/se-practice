@@ -1,0 +1,45 @@
+schema: 1
+assignment: "sis-04"
+
+student:
+  name: "Kadyrbek Nurkozha"
+  student_id: "25B032105"
+  group: "YOUR_GROUP"
+  github: "Nurkozha0607"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6.2"
+
+project:
+  start_from: "starter"
+  baseline_commit: "1695d96"
+  language: "ts"
+  vitest: "3.2.7"
+
+counts:
+  rooms: 4
+  tests_original: 0
+  tests_final: 19
+  risks: 6
+  exchanges: 3
+
+checker:
+  pass: 32
+  fail: 1
+  error: 0
+  commit: "YOUR_COMMIT"
+  known_fails: [E3]
+
+review_findings:
+  - "F3: Rejected excluding blocked rooms from the catalog because blocked rooms must remain visible but unavailable."
+  - "F5: The original App.tsx did not refresh the availability result when the selected room changed."
+  - "AC4: Boundary tests confirmed that touching booking intervals are allowed while overlapping intervals are rejected."
+  - "B1-B2: Exactly 120 minutes is allowed, while 121 minutes is rejected."
+  - "F2: filterRooms requires every selected equipment item rather than only one matching item."
+
+honesty:
+  baseline_unchanged:
+  runs_unedited:
+  no_invented_metrics:
+  ai_usage_disclosed:

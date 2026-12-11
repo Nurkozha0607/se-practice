@@ -1,0 +1,25 @@
+@startuml
+title After Refactoring
+
+component "main.tsx" as Main
+component "App.tsx\nUI and State" as App
+component "rooms.ts\nRoom Catalog" as Rooms
+component "booking.ts\ncanBook / checkRoom" as Booking
+component "filter.ts\nfilterRooms" as Filter
+component "index.css\nResponsive Styling" as CSS
+component "booking.test.ts\n19 Vitest Tests" as Tests
+
+Main --> App
+App --> Rooms
+App --> Booking
+App --> Filter
+Main ..> CSS
+
+Booking ..> Rooms : Types
+Filter ..> Rooms : Types
+
+Tests --> Booking
+Tests --> Filter
+Tests ..> Rooms : Types
+
+@enduml
