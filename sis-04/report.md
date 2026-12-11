@@ -2,7 +2,12 @@
 
 <!-- The ONLY file you write prose in. Keep every numbered heading (## 1. … ## 10.), every
      ### sub-heading and every **Label:** word — the checker finds your answers by them.
-     Replace every "(write here)" and "(paste here)". Delete these <!-- --> comments if you like. -->
+     Replace every "ChatGPT" and "RUN  v3.2.7 C:/Users/gggbo/OneDrive/Desktop/se-practice/se-practice/sis-04/app
+
+No test files found, exiting with code 1
+
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*". Delete these <!-- --> comments if you like. -->
 
 ## 1. Setup and starting point
 
@@ -14,12 +19,12 @@
 
 | Item | Value |
 | --- | --- |
-| Assistant (tool) | (write here) |
-| Assistant model | (write here) |
-| Starting point | (write here) |
-| Baseline commit | (write here) |
-| Language (ts or js) | (write here) |
-| Vitest version | (write here) |
+| Assistant (tool) | GPT-6.2 |
+| Assistant model | starter |
+| Starting point | 1695d96 |
+| Baseline commit | ts |
+| Language (ts or js) | 3.2.7 |
+| Vitest version | Windows, VS Code, PowerShell (sis-04/app) |
 | Where I ran the tests | (write here) |
 
 ### 1.1 Baseline run
@@ -29,7 +34,11 @@
      "No test files found". That is your honest "original" number, 0/0. -->
 
 ```text
-(paste here)
+- src/App.tsx: room data, booking validation, UI and state.
+- src/index.css: application styling.
+- src/main.tsx: React entry point.
+- package.json: dependencies and scripts.
+- vite.config.ts: Vite configuration.
 ```
 
 ## 2. Context for the assistant
@@ -40,7 +49,31 @@
      they do. A tree is fine:  src/App.tsx — the page, holds the rooms and the form … -->
 
 ```text
-(paste here)
+Analyze my SIS 04 Smart Campus Room Availability Checker baseline (commit 1695d96).
+
+Repository map:
+- src/App.tsx: room data, booking validation, UI and state.
+- src/index.css: application styling.
+- src/main.tsx: React entry point.
+- package.json: dependencies and scripts.
+- vite.config.ts: Vite configuration.
+
+Preserve AC1-AC6:
+AC1: Valid time interval, start strictly after now, end no later than 1440.
+AC2: Maximum booking duration is 120 minutes.
+AC3: Blocked rooms are unavailable.
+AC4: Overlapping bookings are unavailable; touching intervals are allowed.
+AC5: Availability checks must not mutate existing bookings.
+AC6: Clear and responsive UI feedback.
+
+Implement F1-F5:
+F1: Room capacity must be greater than or equal to attendees.
+F2: Rooms must contain ALL selected equipment.
+F3: Blocked rooms must never be reported available.
+F4: Show a clear empty state when no rooms match.
+F5: Changing the selected room refreshes availability using that room's own bookings.
+
+Constraints: at least four fictional rooms, no login, payments, live APIs or database. Use TypeScript, React and Vitest. Separate rooms.ts, booking.ts, filter.ts and UI. Analyze the baseline code I provided, identify maintainability risks with concrete evidence, and suggest a numbered improvement plan. Do not modify source code yet.
 ```
 
 ### 2.2 The context message as sent
@@ -62,24 +95,34 @@
 
 | # | Risk | Where (file / function) | Evidence | Priority |
 | --- | --- | --- | --- | --- |
-| 1 | (write here) | (write here) | (write here) | High / Medium / Low |
-| 2 | (write here) | (write here) | (write here) | High / Medium / Low |
-| 3 | (write here) | (write here) | (write here) | High / Medium / Low |
+| 1 | Mixed responsibilities | src/App.tsx | ROOMS, React state, check() and JSX share one file. | High |
+| 2 | Limited testability | src/App.tsx, check() | Booking rules are inside a React event handler. | High |
+| 3 | Stale result | src/App.tsx, room selector | onChange only calls setRoomId; result is not recalculated. | High |
+| 4 | Blocked state ownership | src/App.tsx, check() | else if (blocked) reads UI state, not room.blocked. | High |
+| 5 | Limited catalog | src/App.tsx, ROOMS | Two rooms; Room has no capacity or equipment. | Medium |
+| 6 | Repeated validation | src/App.tsx, check() | s < e is checked in both error handling and the booking decision. | Medium |
 
 ### 3.2 Improvement plan — before editing
 
 <!-- Numbered, in the order you will do it, smallest safe step first. Written BEFORE you change
      code: the commit that adds this section comes before the commit that changes app/src. -->
 
-1. (write here)
-2. (write here)
-3. (write here)
+1. Preserve the baseline and record the original test output.
+2. Commit this analysis before editing source files.
+3. Write tests for booking rules and boundary cases before implementing the modules.
+4. Extract canBook into booking.ts and run the tests.
+5. Move room data into rooms.ts and extend the fictional catalog.
+6. Implement and test filterRooms using capacity and every selected equipment item.
+7. Implement and test checkRoom using the selected room's own blocked status and bookings.
+8. Update the UI with filters, empty state and refreshed availability; run the suite after each change.
+9. Remove repeated interval validation and update architecture diagrams.
+10. Collect real test output, screenshots and quality measurements, then validate the submission.
 
 ### 3.3 One AI suggestion I rejected or modified
 
 | Suggestion (as the assistant made it) | Decision | Why — with the AC, F-rule, test or file behind it |
 | --- | --- | --- |
-| (write here) | Rejected / Modified | (write here) |
+| Automatically exclude blocked rooms from `filterRooms()` so users only see rooms that can potentially be booked. | Rejected | F1 and F2 filter by capacity and equipment; F3 requires blocked rooms to be unavailable. I reject excluding blocked rooms: they should remain visible but must be reported as unavailable according to F3. |
 
 ## 4. Feature extension (Task 2)
 
@@ -200,25 +243,53 @@
 
 ### 8.1 Exchange 1
 
-**Tool and model:** (write here)
-**Date:** (write here)
-**Purpose:** (write here)
+**Tool and model:** ChatGPT, GPT-6.2
+**Date:** 2026-12-11
+**Purpose:** Baseline analysis and improvement plan.
 
 **Prompt:**
 
 ```text
-(paste here)
+Analyze my SIS 04 Smart Campus Room Availability Checker baseline (commit 1695d96).
+
+Repository map:
+- src/App.tsx: room data, booking validation, UI and state.
+- src/index.css: application styling.
+- src/main.tsx: React entry point.
+- package.json: dependencies and scripts.
+- vite.config.ts: Vite configuration.
+
+Preserve AC1-AC6:
+AC1: Valid time interval, start strictly after now, end no later than 1440.
+AC2: Maximum booking duration is 120 minutes.
+AC3: Blocked rooms are unavailable.
+AC4: Overlapping bookings are unavailable; touching intervals are allowed.
+AC5: Availability checks must not mutate existing bookings.
+AC6: Clear and responsive UI feedback.
+
+Implement F1-F5:
+F1: Room capacity must be greater than or equal to attendees.
+F2: Rooms must contain ALL selected equipment.
+F3: Blocked rooms must never be reported available.
+F4: Show a clear empty state when no rooms match.
+F5: Changing the selected room refreshes availability using that room's own bookings.
+
+Constraints: at least four fictional rooms, no login, payments, live APIs or database. Use TypeScript, React and Vitest. Separate rooms.ts, booking.ts, filter.ts and UI. Analyze the baseline code I provided, identify maintainability risks with concrete evidence, and suggest a numbered improvement plan. Do not modify source code yet.
 ```
 
 **Output used:**
 
 ```text
-(paste here)
+The baseline application combines room data, availability rules, user interface rendering and state management inside App.tsx. This makes independent testing and future feature extension more difficult.
+[…]
+Suggestion: Automatically exclude blocked rooms from filterRooms() so users only see rooms that can potentially be booked.
+[…]
+Instead, keep blocked rooms in matching filter results and make checkRoom() return false for them.
 ```
 
-**Problems found:** (write here)
-**Changes made:** (write here)
-**Verified by:** (write here)
+**Problems found:** The proposed exclusion would mix filtering and availability responsibilities.
+**Changes made:** I rejected the exclusion suggestion; source changes are pending.
+**Verified by:** Baseline source and supplied terminal output; final F3 verification is pending.
 
 ### 8.2 Exchange 2
 
