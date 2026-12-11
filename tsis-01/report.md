@@ -13,12 +13,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | Pending selection; planning assistance from ChatGPT |
+| Vibe-coding platform and plan (`free` and its name) | ChatGPT (plan not confirmed); InfinityFree free hosting |
 | Assistant (tool) | ChatGPT |
 | Exact model (with its version, or `not displayed`) | GPT-6.2 |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML5, CSS3, Vanilla JavaScript |
 | Languages of the site | Kazakh, Russian, English |
-| Hosting (InfinityFree, the subdomain) | InfinityFree Free, pending deployment |
+| Hosting (InfinityFree, the subdomain) | InfinityFree Free — nurkozha-portfolio.gt.tc |
 
 
 ## 2. Task 1 — requirements baseline and Agile plan
@@ -101,10 +101,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-12 | 544d5ec | | Functional requirements and public content approved; NFR and acceptance criteria drafted for owner review. |
-| CP2 Design | 2026-12-12 | 593aa5b | | Sitemap, two wireframes and two UML diagrams committed and pushed. |
-| CP3 Prototype | 2026-12-12 | e4fae1f | | First AI-generated website source preserved. |
-| CP4 Quality | Pending | Pending | | Not yet completed |
+| CP1 Requirements | 2026-12-12 | 544d5ec | | Requirements baseline committed and pushed. |
+| CP2 Design | 2026-12-12 | 593aa5b | | Wireframes and UML committed and pushed. |
+| CP3 Prototype | 2026-12-12 | e4fae1f | | First generated source committed unchanged. |
+| CP4 Quality | 2026-12-12 | a1fa7f6 | | Quality fixes and 16 local browser tests committed and pushed. |
 | CP5 Launch | Pending | Pending | | Not yet completed |
 
 ---
@@ -115,16 +115,16 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Home and introduction | planned | planned | planned | Nurkozha Kadyrbek | Owner approved |
-| Education | planned | planned | planned | Owner-provided information | Owner approved |
-| Skills | planned | planned | planned | Owner-provided information | Owner approved |
-| WorldSkills participation | planned | planned | planned | Owner-provided experience | Owner approved |
-| International master of sport in table tennis | planned | planned | planned | Owner-provided achievement | Owner approved |
-| Hobbies and career goals | planned | planned | planned | Owner-provided information | Owner approved |
-| GitHub contact | planned | planned | planned | Author's GitHub profile | Owner approved |
-| Privacy statement | planned | planned | planned | Original site text | Owner approved scope |
-| Search and validation | planned | planned | planned | AI-assisted interface text | AI use disclosed |
-| Navigation and language controls | planned | planned | planned | Original interface | AI use disclosed |
+| Home and introduction | yes | yes | yes | Nurkozha Kadyrbek | Owner approved |
+| Education | yes | yes | yes | Owner-provided information | Owner approved |
+| Skills | yes | yes | yes | Owner-provided information | Owner approved |
+| WorldSkills participation | yes | yes | yes | Owner-provided experience | Owner approved |
+| International master of sport in table tennis | yes | yes | yes | Owner-provided achievement | Owner approved |
+| Hobbies and career goals | yes | yes | yes | Owner-provided information | Owner approved |
+| GitHub contact | yes | yes | yes | Author's GitHub profile | Owner approved |
+| Privacy statement | yes | yes | yes | Original site text | Owner approved scope |
+| Search and validation | yes | yes | yes | AI-assisted interface text | AI use disclosed |
+| Navigation and language controls | yes | yes | yes | Original interface | AI use disclosed |
 | CSS decorations | n/a | n/a | n/a | Planned original design | AI use disclosed |
 
 ### 3.2 Personal details
@@ -279,7 +279,7 @@ Initial checks by the assistant: both JavaScript files passed Node syntax checki
 | How I reviewed the translations (and which tools assisted) | ChatGPT generated translations in translations.js. Personal language review is pending. |
 | How the switch keeps the visitor on the same page | One HTML page; setLanguage updates text, aria labels, placeholder and metadata, preserves its URL fragment and brings the current section below the sticky header. |
 | `lang` attribute per language | document.documentElement.lang is set to kk, ru or en. |
-| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 declared; public-site check pending deployment. |
+| UTF-8 and Kazakh letters checked on the deployed site | Assistant inspected Kazakh Cyrillic headings and language title in Chrome; local UTF-8 test T-15 PASS. Personal language review pending. |
 
 ---
 
@@ -289,13 +289,13 @@ Initial checks by the assistant: both JavaScript files passed Node syntax checki
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | FR-02, FR-03 | T-02 | Pending |
-| AC-02 | FR-04, FR-05 | T-02 | Pending |
-| AC-03 | FR-06 | T-03, T-04, T-05, T-12 | Pending |
-| AC-04 | FR-07, NFR-01 | T-01, T-06, T-07, T-08, T-09 | Pending |
-| AC-05 | FR-08 | T-10 and external navigation manual check | Pending |
-| AC-06 | FR-10 | T-11, T-12, T-13 | Pending |
-| AC-07 | FR-09 | T-10, T-16 | Pending |
+| AC-01 | FR-02, FR-03 | T-02 | PASS |
+| AC-02 | FR-04, FR-05 | T-02 | PASS |
+| AC-03 | FR-06 | T-03, T-04, T-05, T-12, T-18 | PASS |
+| AC-04 | FR-07, NFR-01 | T-01, T-06, T-07, T-08, T-09, T-18 | PASS |
+| AC-05 | FR-08 | T-10 | FAIL |
+| AC-06 | FR-10 | T-11, T-12, T-13, T-18 | PASS |
+| AC-07 | FR-09 | T-10, T-16 | PASS |
 
 ### 7.2 Executed tests
 
@@ -319,8 +319,8 @@ Local browser test procedure in tests/browser-check.html; run before recording r
 | T-14 | accessibility | Execute corresponding local browser check | Input label, live feedback and language pressed state | Label, live status, one pressed language and focus present | PASS | Local browser |
 | T-15 | accessibility | Execute corresponding local browser check | Skip link, semantic landmarks and UTF-8 | Skip link, landmarks, UTF-8 | PASS | Local browser |
 | T-16 | error handling | Execute corresponding local browser check | Markup in query remains text, no element injected | No injected element; reset successful | PASS | Local browser |
-| T-17 | browser compatibility | Open in a second browser and test search | Works as in primary browser | Pending | Pending | Second browser |
-| T-18 | deployed-site | Open InfinityFree HTTPS URL | Page and assets load | Pending | Pending | Public URL |
+| T-17 | browser compatibility | Open hosted page in Chrome, switch language and search Python | Same basic behavior as local Opera GX | Chrome showed translated headings and Python as sole search result | PASS | Chrome cloud browser; both engines Chromium |
+| T-18 | deployed-site | Load HTTPS public URL, switch KK/RU/EN, click seven nav links and search Python | Portfolio loads and essential functionality works | HTTPS loaded; seven hashes matched; titles updated; Python match and empty-query message displayed | PASS | Chrome on https://nurkozha-portfolio.gt.tc |
 
 ### 7.3 Automated checks
 
@@ -342,18 +342,18 @@ These checks were executed by the assistant in its workspace, not in the student
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| Pending | Ask a classmate to switch language, search a skill and open contact | Not yet performed | Pending |
+| | | | |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Pending | InfinityFree deployment not yet confirmed. |
+| HTTPS | PASS | Public page opened securely in Chrome and owner browser on 2026-12-12. |
 | Input validation | Implemented; browser checks pending | app.js trims queries, rejects empty input, renders results through textContent and reports no matches. |
 | Secret handling | Source inspection | No credentials are needed by this static site; user must verify repository before push. |
 | Authentication | none | No login, private content or account storage. |
 | Graceful failure | Implemented; browser checks pending | English default content and no-results feedback; noscript message. |
-| Backup of source files | Git | CP1 and CP2 pushed; CP3 source commit to be recorded. |
+| Backup of source files | Git | CP1 544d5ec, CP2 593aa5b, CP3 e4fae1f, CP4 a1fa7f6 pushed. |
 
 ---
 
@@ -392,32 +392,36 @@ These are assistant review findings and proposed decisions; the owner must indep
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://nurkozha-portfolio.gt.tc |
+| Final commit | a1fa7f6 (deployed source; later commits contain documentation) |
+| Release tag | tsis-01-release (to be pushed with final submission) |
+| Launch date | 2026-12-12 (Almaty time) |
+| Hosting limitations | Free InfinityFree hosting; panel warned of DNS propagation up to 72 hours and possible 502 errors. |
+| Known limitations | No persistent language preference, no backend, no database; public mobile check and human user test unconfirmed; review and reflection incomplete. |
 
 ### 9.2 Checks on the deployed site
 
-**Result:** `PASS` or `FAIL`, on the public URL.
-
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | Assistant observed kk, ru and en headings, navigation and metadata in Chrome. Personal translation review pending. |
+| Every navigation path | PASS | Seven internal navigation targets clicked: home, education, skills, achievements, goals, contact, privacy; each hash matched. External GitHub target inspected but not opened. |
+| Every asset (images, fonts, styles) | PASS | Desktop page visually styled; JavaScript language and search behavior worked; system fonts and CSS-only artwork, no external images. |
+| Every form | PASS | Search Python returned one result, empty query returned validation message, reset restored five skills. |
+| Mobile layout | FAIL | Local mobile tests pass but public mobile layout has not yet been verified. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
-
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1 | Public desktop capture available; mobile evidence missing or invalid. |
+| E2 | Not all three required public language screenshots were saved. |
+| A1 | Full six-phase transcript and independent student evaluations incomplete. |
+| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
+| L11 | Manual user test with another person not confirmed. |
+| L13 | Separate exact review prompt and personal 3/1/1 decision record incomplete. |
+| L15 | Independent 400–600 word reflection not completed. |
+
+Checker: 19 PASS, 7 FAIL, 0 ERROR.
 
 ---
 
