@@ -56,7 +56,7 @@
         <p class="muted" data-i18n="skillIntro">Technologies I am learning and practising.</p>
         <form id="skill-form" novalidate>
           <label for="skill-query" data-i18n="searchLabel">Find a skill</label>
-          <div class="search-row"><input id="skill-query" type="search" maxlength="60" placeholder="e.g. Python" data-i18n-placeholder="searchPlaceholder" autocomplete="off"><button class="button primary" type="submit" data-i18n="search">Search</button></div>
+          <div class="search-row"><input id="skill-query" type="search" maxlength="60" aria-describedby="feedback" placeholder="e.g. Python" data-i18n-placeholder="searchPlaceholder" autocomplete="off"><button class="button primary" type="submit" data-i18n="search">Search</button></div>
           <button class="reset" type="button" id="reset-search" data-i18n="reset">Show all</button>
         </form>
         <ul id="skill-list" class="skills"><li>Python</li><li>C++</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
@@ -75,7 +75,7 @@
     </div>
     <section id="contact" class="contact panel"><div><p class="section-number">05 /</p><h2 data-i18n="contact">Contact</h2><p data-i18n="contactText">Explore my public GitHub profile.</p></div><a href="https://github.com/Nurkozha0607" class="button primary"><span data-i18n="github">Open GitHub profile</span> <span aria-hidden="true">↗</span></a></section>
     <section id="privacy" class="panel privacy"><p class="section-number">06 /</p><h2 data-i18n="privacy">Privacy</h2><p data-i18n="privacyText">This static website does not request accounts or collect personal information through its own forms. Skill searches run locally in your browser. The hosting provider and external websites may have their own privacy policies.</p></section>
-    <noscript><p>This page is available in English. Enable JavaScript to switch languages and search skills.</p></noscript>
+    <noscript><style>.languages,#skill-form{display:none}</style><p>This page is available in English. Enable JavaScript to switch languages and search skills.</p></noscript>
   </main>
   <footer><span>© Nurkozha Kadyrbek</span><a href="#top" data-i18n="backTop">Back to top ↑</a></footer>
 </body>

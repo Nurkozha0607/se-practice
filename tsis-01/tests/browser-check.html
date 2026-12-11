@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>TSIS CP4 local browser checks</title>
+<style>body{font:16px system-ui;margin:24px}pre{white-space:pre-wrap;background:#f1f1f1;padding:12px}iframe{border:1px solid #888;display:block;max-width:none}.ok{color:green}</style>
+<h1>TSIS CP4 local browser checks</h1><p>Run from the tsis-01 folder with python -m http.server 8000. These checks are local, not public deployment verification.</p>
+<button id="run">Run again</button> <button id="copy">Copy results</button><pre id="output">Starting…</pre>
+<iframe id="site" title="Portfolio under test" width="390" height="780" src="../site/index.html"></iframe>
+<script>
+const frame=document.getElementById("site"), output=document.getElementById("output");
+async function run(){
+  const d=frame.contentDocument,w=frame.contentWindow;
+  const rows=[];
+  function test(id,cat,expected,fn){
+    try{const observed=fn();rows.push({id,category:cat,expected,observed:String(observed),result:"PASS"});}
+    catch(e){rows.push({id,category:cat,expected,observed:e.message,result:"FAIL"});}
+  }
+  function assert(x,msg){if(!x)throw Error(msg);}
+  const q=s=>d.querySelector(s), all=s=>[...d.querySelectorAll(s)], lang=l=>q('[data-lang="'+l+'"]').click();
+  const query=value=>{q('#skill-query').value=value;q('#skill-form button[type=submit]').click();};
+  const skills=()=>all('#skill-list li').map(x=>x.textContent);
+  lang('en');q('#reset-search').click();
+  test('T-01','navigation','Seven valid main navigation targets',()=>{const a=all('nav a');assert(a.length===7&&a.every(x=>d.getElementById(x.hash.slice(1))),'Missing target');return a.map(x=>x.hash).join(', ');});
+  test('T-02','navigation','Education, skills and achievements visible',()=>{assert(q('#education').textContent.includes('KBTU')&&q('#education').textContent.includes('APEC PetroTechnic'),'Education missing');assert(skills().join(',')==='Python,C++,SQL,HTML,CSS','Skills missing');assert(q('#achievements').textContent.includes('WorldSkills')&&q('#goals').textContent.includes('Python developer'),'Achievements or goal missing');return 'Education, 5 skills, achievement and goal present';});
+  test('T-03','language switching','Kazakh lang, title and navigation translated',()=>{lang('kk');assert(d.documentElement.lang==='kk'&&d.title.includes('Нұрқожа')&&q('nav a').textContent==='Басты бет','KK not applied');return d.title;});
+  test('T-04','language switching','Russian lang, title and navigation translated',()=>{lang('ru');assert(d.documentElement.lang==='ru'&&d.title.includes('Нуркожа')&&q('nav a').textContent==='Главная','RU not applied');return d.title;});
+  test('T-05','language switching','English restored and section hash retained',()=>{w.location.hash='skills';lang('en');assert(d.documentElement.lang==='en'&&w.location.hash==='#skills'&&q('nav a').textContent==='Home','EN or hash not preserved');return d.title+' / '+w.location.hash;});
+  for(const width of [360,390,768,1440]){
+    frame.width=width;
+    await new Promise(r=>setTimeout(r,150));
+    if(width===360||width===390) test(width===360?'T-06':'T-07','responsive layout','No horizontal overflow at '+width+'px',()=>{assert(d.documentElement.scrollWidth<=w.innerWidth,'Overflow: '+d.documentElement.scrollWidth+' > '+w.innerWidth);return d.documentElement.scrollWidth+' / '+w.innerWidth+' px';});
+    else test(width===768?'T-08':'T-09','responsive layout','No horizontal overflow at '+width+'px',()=>{assert(d.documentElement.scrollWidth<=w.innerWidth,'Overflow: '+d.documentElement.scrollWidth+' > '+w.innerWidth);return d.documentElement.scrollWidth+' / '+w.innerWidth+' px';});
+  }
+  test('T-10','links','GitHub href and privacy text present',()=>{assert(q('#contact a').href==='https://github.com/Nurkozha0607','Incorrect GitHub URL');assert(q('#privacy').textContent.includes('locally in your browser'),'Privacy missing');return q('#contact a').href+' (target URL inspected; external navigation not tested)';});
+  test('T-11','forms','Search Python returns one match',()=>{query('Python');assert(skills().join(',')==='Python','Unexpected skills '+skills());return skills().join(',')+'; '+q('#feedback').textContent;});
+  test('T-12','forms','Whitespace query shows translated validation',()=>{query('  ');assert(q('#feedback').textContent==='Enter a skill name.','Wrong EN validation');lang('kk');assert(q('#feedback').textContent==='Дағды атауын енгізіңіз.','Wrong KK validation');lang('ru');assert(q('#feedback').textContent==='Введите название навыка.','Wrong RU validation');return q('#feedback').textContent+'; EN and KK also checked';});
+  test('T-13','error handling','No matching skills and reset recovers all five',()=>{lang('en');query('does-not-exist');assert(skills().length===0&&q('#feedback').textContent==='No skills match your search.','Incorrect no-results');q('#reset-search').click();assert(skills().length===5,'Reset failed');return 'No results shown; reset restored five';});
+  test('T-14','accessibility','Input label, live feedback and language pressed state',()=>{assert(q('label[for=skill-query]')&&q('#skill-query').getAttribute('aria-describedby')==='feedback'&&q('#feedback').getAttribute('aria-live')==='polite','Missing accessible labels or status');assert(all('[data-lang][aria-pressed=true]').length===1,'Invalid pressed state');q('#skill-query').focus();assert(d.activeElement===q('#skill-query'),'Input not focusable');return 'Label, live status, one pressed language and focus present';});
+  test('T-15','accessibility','Skip link, semantic landmarks and UTF-8',()=>{assert(q('.skip[href="#main"]')&&q('main')&&q('nav')&&q('header')&&q('footer'),'Landmark absent');assert(d.characterSet==='UTF-8','Encoding wrong');return 'Skip link, landmarks, UTF-8';});
+  test('T-16','error handling','Markup in query remains text, no element injected',()=>{query('<img src=x onerror=alert(1)>');assert(q('#skill-list img')===null&&skills().length===0,'Unexpected injected markup');q('#reset-search').click();return 'No injected element; reset successful';});
+  frame.width=390;lang('en');w.location.hash='home';
+  output.textContent=JSON.stringify({environment:navigator.userAgent,url:location.href,results:rows,pass:rows.filter(r=>r.result==='PASS').length,fail:rows.filter(r=>r.result==='FAIL').length},null,2);
+}
+frame.addEventListener('load',run);document.getElementById('run').onclick=run;
+document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(output.textContent).catch(()=>{const r=document.createRange();r.selectNodeContents(output);getSelection().removeAllRanges();getSelection().addRange(r);});};
+</script>
+</html>
+<script>document.getElementById("copy").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([document.getElementById("output").textContent],{type:"application/json"}));a.download="local-browser-results.json";a.click();};document.getElementById("copy").textContent="Download results";</script>

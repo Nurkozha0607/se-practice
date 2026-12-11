@@ -22,7 +22,8 @@ function renderSkills() {
   input.setAttribute("aria-invalid", String(searchState === "empty"));
 }
 function setLanguage(next) {
-  if (!Object.hasOwn(translations, next)) return;
+  const activeSection = document.querySelector("section" + (location.hash.match(/^#[a-z]+$/) ? location.hash : "#home"));
+  if (!Object.prototype.hasOwnProperty.call(translations, next)) return;
   language = next;
   const dictionary = translations[language];
   document.documentElement.lang = language;
@@ -33,6 +34,8 @@ function setLanguage(next) {
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = dictionary[el.dataset.i18nPlaceholder]; });
   document.querySelectorAll("[data-lang]").forEach(button => { button.setAttribute("aria-pressed", String(button.dataset.lang === language)); });
   renderSkills();
+  updateHeaderHeight();
+  if (activeSection && location.hash) activeSection.scrollIntoView({ behavior: "auto", block: "start" });
 }
 form.addEventListener("submit", event => {
   event.preventDefault();
@@ -55,4 +58,11 @@ document.getElementById("reset-search").addEventListener("click", () => {
 document.querySelectorAll("[data-lang]").forEach(button => {
   button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });
+const header = document.querySelector(".header");
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+}
+window.addEventListener("resize", updateHeaderHeight);
+if ("ResizeObserver" in window) new ResizeObserver(updateHeaderHeight).observe(header);
+updateHeaderHeight();
 setLanguage("en");

@@ -103,7 +103,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-12 | 544d5ec | | Functional requirements and public content approved; NFR and acceptance criteria drafted for owner review. |
 | CP2 Design | 2026-12-12 | 593aa5b | | Sitemap, two wireframes and two UML diagrams committed and pushed. |
-| CP3 Prototype | Pending | Pending | | Not yet completed |
+| CP3 Prototype | 2026-12-12 | e4fae1f | | First AI-generated website source preserved. |
 | CP4 Quality | Pending | Pending | | Not yet completed |
 | CP5 Launch | Pending | Pending | | Not yet completed |
 
@@ -218,7 +218,7 @@ Shared: KK / RU / EN language selector and section navigation.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** Pending CP3 commit hash.
+**First usable output, committed unchanged:** e4fae1f
 
 The actual approved content and requirements message preceding implementation (the conversation also included the assignment and CP2 diagrams):
 
@@ -257,28 +257,29 @@ Initial checks by the assistant: both JavaScript files passed Node syntax checki
 
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
-
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home | navigation | Басты бет | Главная | Home |
+| Education | navigation | Білім | Образование | Education |
+| Skills | navigation | Дағдылар | Навыки | Skills |
+| Achievements | navigation | Жетістіктер | Достижения | Achievements |
+| Contact | navigation | Байланыс | Контакты | Contact |
+| Privacy | navigation | Құпиялылық | Конфиденциальность | Privacy |
+| Search | button | Іздеу | Поиск | Search |
+| Reset | button | Барлығын көрсету | Показать все | Show all |
+| Empty query | validation | Дағды атауын енгізіңіз. | Введите название навыка. | Enter a skill name. |
+| No matches | validation | Іздеуге сәйкес дағдылар табылмады. | Подходящие навыки не найдены. | No skills match your search. |
+| Document title | metadata | Нұрқожа Қадырбек — Код және спорт | Нуркожа Кадырбек — Код и спорт | Nurkozha Kadyrbek — Code & Sport |
+| Major | content | Ақпараттық жүйелер | Информационные системы | Information Systems |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | ChatGPT generated translations in translations.js. Personal language review is pending. |
+| How the switch keeps the visitor on the same page | One HTML page; setLanguage updates text, aria labels, placeholder and metadata, preserves its URL fragment and brings the current section below the sticky header. |
+| `lang` attribute per language | document.documentElement.lang is set to kk, ru or en. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 declared; public-site check pending deployment. |
 
 ---
 
@@ -286,68 +287,73 @@ first four each at least once. Use the columns of your three languages.
 
 ### 7.1 Traceability
 
-Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
-
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-02, FR-03 | T-02 | Pending |
+| AC-02 | FR-04, FR-05 | T-02 | Pending |
+| AC-03 | FR-06 | T-03, T-04, T-05, T-12 | Pending |
+| AC-04 | FR-07, NFR-01 | T-01, T-06, T-07, T-08, T-09 | Pending |
+| AC-05 | FR-08 | T-10 and external navigation manual check | Pending |
+| AC-06 | FR-10 | T-11, T-12, T-13 | Pending |
+| AC-07 | FR-09 | T-10, T-16 | Pending |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
-**Result:** `PASS` or `FAIL`, as observed.
+Local browser test procedure in tests/browser-check.html; run before recording results. External navigation, secondary browser and hosted checks must be tested separately.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Execute corresponding local browser check | Seven valid main navigation targets | #home, #education, #skills, #achievements, #goals, #contact, #privacy | PASS | Local browser |
+| T-02 | navigation | Execute corresponding local browser check | Education, skills and achievements visible | Education, 5 skills, achievement and goal present | PASS | Local browser |
+| T-03 | language switching | Execute corresponding local browser check | Kazakh lang, title and navigation translated | Нұрқожа Қадырбек — Код және спорт | PASS | Local browser |
+| T-04 | language switching | Execute corresponding local browser check | Russian lang, title and navigation translated | Нуркожа Кадырбек — Код и спорт | PASS | Local browser |
+| T-05 | language switching | Execute corresponding local browser check | English restored and section hash retained | Nurkozha Kadyrbek — Code & Sport / #skills | PASS | Local browser |
+| T-06 | responsive layout | Execute corresponding local browser check | No horizontal overflow at 360px | 345 / 360 px | PASS | Local browser |
+| T-07 | responsive layout | Execute corresponding local browser check | No horizontal overflow at 390px | 375 / 390 px | PASS | Local browser |
+| T-08 | responsive layout | Execute corresponding local browser check | No horizontal overflow at 768px | 753 / 768 px | PASS | Local browser |
+| T-09 | responsive layout | Execute corresponding local browser check | No horizontal overflow at 1440px | 1425 / 1440 px | PASS | Local browser |
+| T-10 | links | Execute corresponding local browser check | GitHub href and privacy text present | https://github.com/Nurkozha0607 (target URL inspected; external navigation not tested) | PASS | Local browser |
+| T-11 | forms | Execute corresponding local browser check | Search Python returns one match | Python; Matching skills: 1. | PASS | Local browser |
+| T-12 | forms | Execute corresponding local browser check | Whitespace query shows translated validation | Введите название навыка.; EN and KK also checked | PASS | Local browser |
+| T-13 | error handling | Execute corresponding local browser check | No matching skills and reset recovers all five | No results shown; reset restored five | PASS | Local browser |
+| T-14 | accessibility | Execute corresponding local browser check | Input label, live feedback and language pressed state | Label, live status, one pressed language and focus present | PASS | Local browser |
+| T-15 | accessibility | Execute corresponding local browser check | Skip link, semantic landmarks and UTF-8 | Skip link, landmarks, UTF-8 | PASS | Local browser |
+| T-16 | error handling | Execute corresponding local browser check | Markup in query remains text, no element injected | No injected element; reset successful | PASS | Local browser |
+| T-17 | browser compatibility | Open in a second browser and test search | Works as in primary browser | Pending | Pending | Second browser |
+| T-18 | deployed-site | Open InfinityFree HTTPS URL | Page and assets load | Pending | Pending | Public URL |
 
 ### 7.3 Automated checks
 
-The tool, what it checked, and its real output or score.
-
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Node.js syntax check | app.js and translations.js | PASS |
+| lxml HTML parser | unique IDs and fragment targets | PASS |
+| Node.js dictionary inspection | all three dictionaries and HTML translation keys | PASS |
 
 ```text
-(paste here)
+PASS static: unique IDs and valid fragment links
+PASS static: en, kk, ru dictionaries each contain 43 matching keys
+PASS static: every HTML translation key exists
 ```
+
+These checks were executed by the assistant in its workspace, not in the student's browser. Browser testing is a separate task.
 
 ### 7.4 Manual user test
 
-With at least one other person. Their role, not their name.
-
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Pending | Ask a classmate to switch language, search a skill and open contact | Not yet performed | Pending |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Pending | InfinityFree deployment not yet confirmed. |
+| Input validation | Implemented; browser checks pending | app.js trims queries, rejects empty input, renders results through textContent and reports no matches. |
+| Secret handling | Source inspection | No credentials are needed by this static site; user must verify repository before push. |
+| Authentication | none | No login, private content or account storage. |
+| Graceful failure | Implemented; browser checks pending | English default content and no-results feedback; noscript message. |
+| Backup of source files | Git | CP1 and CP2 pushed; CP3 source commit to be recorded. |
 
 ---
 
@@ -355,35 +361,28 @@ With at least one other person. Their role, not their name.
 
 ### 8.1 Context engineering
 
-What the assistant received, instead of a vague prompt.
-
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Shared assignment, approved FR-01 through FR-10 and the requirements report. |
+| Repository map | Shared the supplied folder layout and report template. |
+| Constraints | Three languages, free hosting, HTTPS, no personal identifiers or photos; original sports design. |
+| Relevant files | CP3 index.html, styles.css, translations.js and app.js reviewed by the assistant. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
-
-```text
-(paste here)
-```
+The assistant performed a source review during CP4. A separate exact review prompt and the full response still need to be recorded in ai-evidence.md; no fabricated review prompt is supplied.
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
+These are assistant review findings and proposed decisions; the owner must independently verify and decide before recording them as accepted, corrected or rejected.
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Keep language controls visible while scrolling | Proposed | Language switching should work from all sections. | Sticky header in styles.css; test in browser. |
+| 2 | Associate search feedback with input | Proposed | Improves accessible form feedback. | aria-describedby in index.html; T-14. |
+| 3 | Use shared language dictionaries | Proposed | Avoid duplicated markup and inconsistent translations. | 43 matching keys in each dictionary; static check passed. |
+| 4 | Replace Object.hasOwn with Object.prototype.hasOwnProperty.call | Proposed | Avoid dependency on the newer Object.hasOwn method. | app.js; test in a second browser. |
+| 5 | Add a server-side contact form | Proposed rejection | Out of scope; collecting visitor data is unnecessary. | GitHub contact and local search in approved requirements. |
 
 ---
 

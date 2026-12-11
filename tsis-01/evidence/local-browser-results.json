@@ -1,0 +1,120 @@
+{
+  "environment": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0 (Edition ms_store_gx)",
+  "url": "http://localhost:8000/tests/browser-check.html?utm_source=chatgpt.com",
+  "results": [
+    {
+      "id": "T-01",
+      "category": "navigation",
+      "expected": "Seven valid main navigation targets",
+      "observed": "#home, #education, #skills, #achievements, #goals, #contact, #privacy",
+      "result": "PASS"
+    },
+    {
+      "id": "T-02",
+      "category": "navigation",
+      "expected": "Education, skills and achievements visible",
+      "observed": "Education, 5 skills, achievement and goal present",
+      "result": "PASS"
+    },
+    {
+      "id": "T-03",
+      "category": "language switching",
+      "expected": "Kazakh lang, title and navigation translated",
+      "observed": "Нұрқожа Қадырбек — Код және спорт",
+      "result": "PASS"
+    },
+    {
+      "id": "T-04",
+      "category": "language switching",
+      "expected": "Russian lang, title and navigation translated",
+      "observed": "Нуркожа Кадырбек — Код и спорт",
+      "result": "PASS"
+    },
+    {
+      "id": "T-05",
+      "category": "language switching",
+      "expected": "English restored and section hash retained",
+      "observed": "Nurkozha Kadyrbek — Code & Sport / #skills",
+      "result": "PASS"
+    },
+    {
+      "id": "T-06",
+      "category": "responsive layout",
+      "expected": "No horizontal overflow at 360px",
+      "observed": "345 / 360 px",
+      "result": "PASS"
+    },
+    {
+      "id": "T-07",
+      "category": "responsive layout",
+      "expected": "No horizontal overflow at 390px",
+      "observed": "375 / 390 px",
+      "result": "PASS"
+    },
+    {
+      "id": "T-08",
+      "category": "responsive layout",
+      "expected": "No horizontal overflow at 768px",
+      "observed": "753 / 768 px",
+      "result": "PASS"
+    },
+    {
+      "id": "T-09",
+      "category": "responsive layout",
+      "expected": "No horizontal overflow at 1440px",
+      "observed": "1425 / 1440 px",
+      "result": "PASS"
+    },
+    {
+      "id": "T-10",
+      "category": "links",
+      "expected": "GitHub href and privacy text present",
+      "observed": "https://github.com/Nurkozha0607 (target URL inspected; external navigation not tested)",
+      "result": "PASS"
+    },
+    {
+      "id": "T-11",
+      "category": "forms",
+      "expected": "Search Python returns one match",
+      "observed": "Python; Matching skills: 1.",
+      "result": "PASS"
+    },
+    {
+      "id": "T-12",
+      "category": "forms",
+      "expected": "Whitespace query shows translated validation",
+      "observed": "Введите название навыка.; EN and KK also checked",
+      "result": "PASS"
+    },
+    {
+      "id": "T-13",
+      "category": "error handling",
+      "expected": "No matching skills and reset recovers all five",
+      "observed": "No results shown; reset restored five",
+      "result": "PASS"
+    },
+    {
+      "id": "T-14",
+      "category": "accessibility",
+      "expected": "Input label, live feedback and language pressed state",
+      "observed": "Label, live status, one pressed language and focus present",
+      "result": "PASS"
+    },
+    {
+      "id": "T-15",
+      "category": "accessibility",
+      "expected": "Skip link, semantic landmarks and UTF-8",
+      "observed": "Skip link, landmarks, UTF-8",
+      "result": "PASS"
+    },
+    {
+      "id": "T-16",
+      "category": "error handling",
+      "expected": "Markup in query remains text, no element injected",
+      "observed": "No injected element; reset successful",
+      "result": "PASS"
+    }
+  ],
+  "pass": 16,
+  "fail": 0
+}
