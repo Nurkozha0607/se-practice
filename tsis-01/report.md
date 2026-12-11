@@ -102,7 +102,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-12 | 544d5ec | | Functional requirements and public content approved; NFR and acceptance criteria drafted for owner review. |
-| CP2 Design | Pending | Pending | | Not yet completed |
+| CP2 Design | 2026-12-12 | 593aa5b | | Sitemap, two wireframes and two UML diagrams committed and pushed. |
 | CP3 Prototype | Pending | Pending | | Not yet completed |
 | CP4 Quality | Pending | Pending | | Not yet completed |
 | CP5 Launch | Pending | Pending | | Not yet completed |
@@ -218,26 +218,38 @@ Shared: KK / RU / EN language selector and section navigation.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** Pending CP3 commit hash.
 
-The exact initial prompt:
+The actual approved content and requirements message preceding implementation (the conversation also included the assignment and CP2 diagrams):
 
 ```text
-(paste here)
+Подтверждаю публикацию предоставленных данных. Мои выбранные требования:
+FR-01 — Отображение персональной информации
+FR-02 — Информация об образовании
+FR-03 — Отображение технических навыков
+FR-04 — Спортивные и профессиональные достижения
+FR-05 — Хобби и карьерные цели
+FR-06 — Переключение между KK, RU и EN
+FR-07 — Навигация между разделами
+FR-08 — Переход в профиль GitHub
+FR-09 — Отображение политики конфиденциальности
+FR-10 — Форма поиска по навыкам с валидацией
+Дизайн: sport
 ```
+
+The first implementation was generated in the ChatGPT conversation after CP2 commit 593aa5b was confirmed. The complete first source output is preserved in site/ at the CP3 commit, including HTML, CSS, translation dictionaries, behavior and documentation.
 
 ### 5.2 Clean-up of the generated code
 
-What you looked for, and what you found and removed. `none found` is a result when you say how you
-looked.
-
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Review planned in CP4; first output kept unchanged at CP3. |
+| Placeholder text | Prototype uses owner-provided profile information; final review pending. |
+| Fabricated claims | Only owner-supplied education, skills, achievements and goal are included; owner verification pending. |
+| Exposed secrets | Static architecture contains no intended credentials; final check pending. |
+| Unnecessary packages | No package installation, libraries or framework needed. |
+
+Initial checks by the assistant: both JavaScript files passed Node syntax checking, and HTML IDs and internal anchor targets were checked using lxml. A headless Chromium run was attempted but the executable was unavailable in the workspace; browser behavior is not yet verified. Deployment has not taken place.
 
 ---
 
