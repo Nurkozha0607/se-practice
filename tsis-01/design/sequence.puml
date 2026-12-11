@@ -1,0 +1,21 @@
+@startuml
+title Behaviour — language switch and skill search
+actor Visitor
+participant "Portfolio page" as UI
+participant "app.js" as App
+participant "translations.js" as I18n
+Visitor -> UI: Select KK, RU or EN
+UI -> App: Language change event
+App -> I18n: Read selected language dictionary
+I18n --> App: Localized strings and metadata
+App -> UI: Update text and lang; keep active section
+Visitor -> UI: Submit skill search
+UI -> App: Query
+alt Empty or whitespace-only
+  App -> I18n: Read validation message
+  App -> UI: Show localized validation
+else Non-empty
+  App -> App: Filter approved skills locally
+  App -> UI: Show matching skills or localized empty state
+end
+@enduml
