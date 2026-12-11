@@ -105,7 +105,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | CP2 Design | 2026-12-12 | 593aa5b | | Wireframes and UML committed and pushed. |
 | CP3 Prototype | 2026-12-12 | e4fae1f | | First generated source committed unchanged. |
 | CP4 Quality | 2026-12-12 | a1fa7f6 | | Quality fixes and 16 local browser tests committed and pushed. |
-| CP5 Launch | Pending | Pending | | Not yet completed |
+| CP5 Launch | 2026-12-12 | ac05952 | | Published HTTPS portfolio and recorded public checks and release documentation. |
 
 ---
 
@@ -416,12 +416,11 @@ These are assistant review findings and proposed decisions; the owner must indep
 | E1 | Public desktop capture available; mobile evidence missing or invalid. |
 | E2 | Not all three required public language screenshots were saved. |
 | A1 | Full six-phase transcript and independent student evaluations incomplete. |
-| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
 | L11 | Manual user test with another person not confirmed. |
 | L13 | Separate exact review prompt and personal 3/1/1 decision record incomplete. |
 | L15 | Independent 400–600 word reflection not completed. |
 
-Checker: 19 PASS, 7 FAIL, 0 ERROR.
+Checker: 20 PASS, 6 FAIL, 0 ERROR.
 
 ---
 
