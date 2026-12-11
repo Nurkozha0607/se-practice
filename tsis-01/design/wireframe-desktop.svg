@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 960" width="1000" height="960">
+<rect width="1000" height="960" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#202020" stroke="#444" stroke-width="1.6">
+<rect x="25" y="20" width="950" height="52" rx="6" fill="#eaeaea"/>
+<g stroke="none" font-size="15"><text x="45" y="52" font-weight="bold">NK / PORTFOLIO</text><text x="340" y="52">Home · Education · Skills · Achievements · Goals · Contact</text><text x="860" y="52">KK RU EN</text></g>
+<rect x="25" y="89" width="950" height="201" fill="#f5f5f5"/>
+<g stroke="none"><text x="47" y="120" font-size="13">INTRODUCTION / HOME</text><text x="47" y="169" font-size="28" font-weight="bold">Nurkozha Kadyrbek</text><text x="47" y="200" font-size="16">Information Systems · Code &amp; Sport</text></g>
+<rect x="47" y="220" width="145" height="36" rx="3" fill="#ddd"/><text x="68" y="243" stroke="none" font-size="14">Explore profile</text>
+<rect x="680" y="109" width="270" height="160" fill="#e8e8e8"/><text x="815" y="189" text-anchor="middle" stroke="none" font-size="14">Original CSS sports motif</text>
+<rect x="25" y="310" width="455" height="125" fill="#fafafa"/><rect x="500" y="310" width="475" height="125" fill="#fafafa"/>
+<g stroke="none" font-size="17" font-weight="bold"><text x="45" y="340">01 Education</text><text x="520" y="340">02 Skills</text></g>
+<g stroke="none" font-size="14"><text x="45" y="373">KBTU · Information Systems</text><text x="45" y="400">APEC PetroTechnic</text></g>
+<rect x="520" y="354" width="300" height="30" fill="#fff"/><rect x="830" y="354" width="125" height="30" fill="#ddd"/><g stroke="none" font-size="13"><text x="530" y="373">Search skills</text><text x="865" y="373">Search</text><text x="520" y="412">Python · C++ · SQL · HTML · CSS / feedback</text></g>
+<rect x="25" y="455" width="455" height="175" fill="#fafafa"/><rect x="500" y="455" width="475" height="175" fill="#fafafa"/>
+<g stroke="none" font-size="17" font-weight="bold"><text x="45" y="485">03 Achievements</text><text x="520" y="485">04 Interests &amp; goals</text></g>
+<g stroke="none" font-size="14"><text x="45" y="520">WorldSkills participation</text><text x="45" y="553">Table tennis achievement</text><text x="520" y="520">Table tennis</text><text x="520" y="553">Python developer goal</text></g>
+<rect x="25" y="650" width="950" height="115" fill="#fafafa"/><text x="45" y="681" font-size="17" font-weight="bold" stroke="none">05 Contact</text><rect x="45" y="700" width="160" height="40" fill="#ddd"/><text x="80" y="725" font-size="14" stroke="none">GitHub profile</text>
+<rect x="25" y="785" width="950" height="100" fill="#fafafa"/><g stroke="none"><text x="45" y="816" font-size="17" font-weight="bold">06 Privacy</text><text x="45" y="848" font-size="14">Local skill search · no account or personal data submission</text></g>
+<text x="500" y="927" text-anchor="middle" stroke="none" font-size="13">Footer / copyright · back to top</text>
+</g></svg>

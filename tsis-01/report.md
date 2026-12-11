@@ -101,7 +101,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-12 | Pending | | Functional requirements and public content approved; NFR and acceptance criteria drafted for owner review. |
+| CP1 Requirements | 2026-12-12 | 544d5ec | | Functional requirements and public content approved; NFR and acceptance criteria drafted for owner review. |
 | CP2 Design | Pending | Pending | | Not yet completed |
 | CP3 Prototype | Pending | Pending | | Not yet completed |
 | CP4 Quality | Pending | Pending | | Not yet completed |
@@ -163,52 +163,54 @@ The planned contact method is my GitHub profile at https://github.com/Nurkozha06
 
 ## 4. Task 3 — software design and UML
 
-Status: pending CP2. Subsequent sections are retained as the original template until the corresponding work is completed.
-
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+index.html
+├── Home / introduction (#home)
+├── Education (#education)
+├── Skills and local search (#skills)
+├── Achievements (#achievements)
+├── Interests and career goals (#goals)
+├── Contact / GitHub (#contact)
+└── Privacy (#privacy)
+Shared: KK / RU / EN language selector and section navigation.
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | wireframe-desktop.svg |
+| Mobile | wireframe-mobile.svg |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | sequence.puml |
+| Structure | component | components.puml |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One semantic page with a shared header, main sections and footer; original black and lime sports-inspired styling. |
+| Navigation | In-page anchor links with stable section IDs; wrapping navigation on narrow screens. |
+| Language switching | Separate translation dictionaries; JavaScript updates text, document title, description and html lang while retaining the current section and localized search feedback. |
+| Storage | No database, login, cookies or persistent visitor data. Current language and query are held only in browser memory. |
 
 ### 4.4 Design decisions
 
-At least two.
-
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | One page with translation dictionaries | Three independent HTML pages | Less duplicated markup and easier consistency; JavaScript is required for switching languages. |
+| 2 | Local skill search and GitHub link | Server-side contact form | No visitor data sent by search; visitors must use GitHub for contact. |
+| 3 | Original CSS sports motif without photographs | Portrait or external image assets | Small payload and privacy-friendly design; less personal imagery. |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | Original HTML/CSS/JS and system fonts; no external libraries or images planned | No third-party assets planned. |
 
 ---
 

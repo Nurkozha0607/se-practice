@@ -1,0 +1,20 @@
+@startuml
+title Component diagram — static portfolio
+actor Visitor
+component "index.html\nSemantic sections and controls" as HTML
+component "styles.css\nResponsive layout and focus" as CSS
+component "app.js\nLanguage, navigation, search" as APP
+component "translations.js\nKK / RU / EN dictionaries" as TEXT
+cloud "InfinityFree\nStatic HTTPS hosting" as HOST
+cloud "GitHub profile" as GH
+Visitor --> HTML : Browser
+HTML --> CSS : stylesheet
+HTML --> APP : script
+APP --> TEXT : read strings
+APP --> HTML : DOM updates / metadata
+HTML --> GH : external link
+HOST --> HTML : serve static files
+HOST --> CSS
+HOST --> APP
+HOST --> TEXT
+@enduml
